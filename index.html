@@ -1,18 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>My Website</title>
-    <link rel="stylesheet" href="./style.css">
-    <link rel="icon" href="./favicon.ico" type="image/x-icon">
-  </head>
-  <body>
-    <main>
-        <h1>Welcome to My Website</h1>  
-        <h2>(It's under construction hehe)</h2>
+    <title>My Windows 95 Desktop</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/95css/css/95css.min.css">
+    <link rel="stylesheet" href="css/extra_styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <main class="desktop">
+        <div class="desktop-icon" data-window="aboutWindow">
+            <img src="icons/computer.png" alt="Computer">
+            <span>About</span>
+        </div>
+        <div class="desktop-icon" data-window="researchWindow">
+            <img src="icons/folder.png" alt="Folder">
+            <span>Research interests</span>
+        </div>
+        <div class="desktop-icon" data-window="worksWindow">
+            <img src="icons/document.png" alt="Document">
+            <span>Published works</span>
+        </div>
+        <div class="desktop-icon" data-window="projectsWindow">
+            <img src="icons/folder.png" alt="Folder">
+            <span>Personal projects</span>
+        </div>
     </main>
-    <script src="index.js"></script>
-  </body>
+
+    <dialog class="is-sm window" id="aboutWindow">
+        <div class="dialog-header">
+            <h2>About</h2>
+            <button class="close-btn" aria-label="Close window">×</button>
+        </div>
+        <div class="dialog-body">
+            <div class="slot" data-content="windows/about.html"></div>
+        </div>
+    </dialog>
+
+    <dialog class="is-sm window" id="researchWindow">
+        <div class="dialog-header">
+            <h2>Research interests</h2>
+            <button class="close-btn" aria-label="Close window">×</button>
+        </div>
+        <div class="dialog-body">
+            <div class="slot" data-content="windows/research.html"></div>
+        </div>
+    </dialog>
+
+    <dialog class="is-sm window" id="worksWindow">
+        <div class="dialog-header">
+            <h2>Published works</h2>
+            <button class="close-btn" aria-label="Close window">×</button>
+        </div>
+        <div class="dialog-body">
+            <div class="slot" data-content="windows/publications.html"></div>
+        </div>
+    </dialog>
+
+    <dialog class="is-sm window" id="projectsWindow">
+        <div class="dialog-header">
+            <h2>Selected personal projects</h2>
+            <button class="close-btn" aria-label="Close window">×</button>
+        </div>
+        <div class="dialog-body">
+            <div class="slot" data-content="windows/projects.html"></div>
+        </div>
+    </dialog>
+
+    <div class="start-menu" id="startMenu">
+        <div class="start-sidebar">
+            <span>Windows 95</span>
+        </div>
+        <div class="start-items">
+            <button class="start-item" data-window="aboutWindow">
+                <img src="icons/computer.png" alt="">
+                About
+            </button>
+            <hr>
+            <button class="start-item" data-window="researchWindow">
+                <img src="icons/folder.png" alt="">
+                Research interests
+            </button>
+            <button class="start-item" data-window="worksWindow">
+                <img src="icons/document.png" alt="">
+                Published works
+            </button>
+            <button class="start-item" data-window="projectsWindow">
+                <img src="icons/folder.png" alt="">
+                Personal projects
+            </button>
+        </div>
+    </div>
+
+    <footer class="taskbar">
+        <button class="start-button" id="startButton" aria-expanded="false">
+            <img src="assets/icons/tux-linux.png" alt="">
+            Start
+        </button>
+        <div class="taskbar-divider"></div>
+        <div class="taskbar-clock">
+            <span id="clock">00:00:00</span>
+            <span id="date">00/00/0000</span>
+        </div>
+    </footer>
+</body>
 </html>
+

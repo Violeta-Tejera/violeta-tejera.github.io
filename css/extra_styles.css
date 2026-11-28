@@ -1,0 +1,231 @@
+body {
+    margin: 0;
+    overflow: hidden;
+}
+
+.desktop {
+    padding: 15px 15px 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.desktop-icon {
+    width: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+}
+
+.desktop-icon img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.desktop-icon span {
+    padding: 2px 4px;
+}
+
+.desktop-icon:hover span {
+    background-color: #000080;
+}
+
+.window {
+    position: fixed;
+    margin: 0;
+    width: 400px;
+    height: 350px;
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.window:not([open]) {
+    display: none;
+}
+
+#aboutWindow {
+    left: 150px;
+    top: 100px;
+}
+
+#researchWindow {
+    left: 250px;
+    top: 150px;
+}
+
+#worksWindow {
+    left: 350px;
+    top: 200px;
+}
+
+#projectsWindow {
+    left: 450px;
+    top: 250px;
+}
+
+.close-btn {
+    min-width: 25px;
+    height: 23px;
+    padding: 0;
+}
+
+.dialog-body {
+    height: 305px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.slot {
+    background-color: var(--color-white);
+    padding: 40px;
+    box-shadow: var(--shadow-inner-3);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slot p {
+    text-align: justify;
+}
+
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 42px;
+    background-color: #c0c0c0;
+    border-top: 2px solid white;
+    box-shadow: 0 -1px #808080;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    gap: 6px;
+    z-index: 10000;
+    box-sizing: border-box;
+}
+
+.start-button {
+    height: 32px;
+    min-width: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.start-button img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.taskbar-divider {
+    height: 30px;
+    width: 2px;
+    border-left: 1px solid #808080;
+    border-right: 1px solid white;
+}
+
+.taskbar-clock {
+    margin-left: auto;
+    min-width: 100px;
+    height: 32px;
+    padding: 3px 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px inset #dfdfdf;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.start-menu {
+    position: fixed;
+    bottom: 42px;
+    left: 4px;
+
+    width: 230px;
+    background-color: #c0c0c0;
+    border: 2px outset white;
+    box-shadow: 2px 2px 4px #00000055;
+
+    display: none;
+    flex-direction: row;
+    padding: 4px;
+
+    z-index: 10001;
+}
+
+.start-menu.open {
+    display: flex;
+}
+
+.start-sidebar {
+    width: 32px;
+    background-color: #000080;
+    color: white;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+
+    font-weight: bold;
+    font-size: 17px;
+    padding: 8px 4px;
+}
+
+.start-sidebar span {
+    color: white;
+}
+
+.start-items {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 3px;
+}
+
+.start-item {
+    width: 100%;
+    min-height: 42px;
+    padding: 5px 8px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    text-align: left;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.start-item:hover {
+    background-color: #000080;
+    color: white;
+}
+
+.start-item img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}

@@ -45,10 +45,19 @@ body {
     max-height: none;
     overflow: hidden;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
 }
 
 .window:not([open]) {
     display: none;
+}
+
+#helpWindow {
+    left: 125px;
+    top: 25px;
+    width: 500px;
+    height: 500px;
 }
 
 #aboutWindow {
@@ -72,29 +81,44 @@ body {
 }
 
 .close-btn {
-    min-width: 25px;
-    height: 23px;
+    min-width: 20px;
+    height: 20px;
     padding: 0;
 }
 
+.dialog-header {
+    flex-shrink: 0;
+}
+
 .dialog-body {
+    flex: 1;
+    min-height: 0;
     height: 305px;
     overflow-y: auto;
     overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .slot {
     background-color: var(--color-white);
-    padding: 40px;
+    padding: 20px;
     box-shadow: var(--shadow-inner-3);
     width: 100%;
+    flex: 1;
+    box-sizing: border-box;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
 }
 
-.slot p {
+.slot p, ul, li {
     text-align: justify;
+}
+
+.slot h1, h2, h3 {
+    text-align: center;
 }
 
 .taskbar {

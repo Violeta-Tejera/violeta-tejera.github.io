@@ -141,6 +141,7 @@ async function loadContent() {
 
 }
 
+openWindow("helpWindow");
 loadContent();
 
 function updateClock() {

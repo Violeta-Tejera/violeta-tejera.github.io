@@ -14,6 +14,10 @@
 
 <body>
     <main class="desktop">
+        <div class="desktop-icon" data-window="helpWindow">
+            <img src="assets/icons/help.png" alt="Help">
+            <span>Help</span>
+        </div>
         <div class="desktop-icon" data-window="aboutWindow">
             <img src="assets/icons/about.png" alt="Computer">
             <span>About</span>
@@ -31,6 +35,16 @@
             <span>Personal projects</span>
         </div>
     </main>
+
+    <dialog class="is-sm window" id="helpWindow">
+        <div class="dialog-header">
+            <h2>Help</h2>
+            <button class="close-btn" aria-label="Close window">×</button>
+        </div>
+        <div class="dialog-body">
+            <div class="slot" data-content="windows/help.html"></div>
+        </div>
+    </dialog>
 
     <dialog class="is-sm window" id="aboutWindow">
         <div class="dialog-header">
@@ -77,6 +91,11 @@
             <span>Windows 95</span>
         </div>
         <div class="start-items">
+            <button class="start-item" data-window="helpWindow">
+                <img src="assets/icons/help.png" alt="">
+                Help
+            </button>
+            <hr>
             <button class="start-item" data-window="aboutWindow">
                 <img src="assets/icons/about.png" alt="">
                 About

@@ -61,8 +61,10 @@ body {
 }
 
 #aboutWindow {
-    left: 150px;
-    top: 100px;
+    left: 250px;
+    top: 125px;
+    width: 400px;
+    height: 350px;
 }
 
 #researchWindow {
@@ -254,4 +256,26 @@ body {
     width: 25px;
     height: 25px;
     object-fit: contain;
+}
+
+.social {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.social a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.social img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    transition: opacity 0.2s ease;
+}
+
+.social img:hover {
+    opacity: 0.6;
 }

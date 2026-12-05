@@ -34,12 +34,16 @@
             <img src="assets/icons/projects.png" alt="Folder">
             <span>Personal projects</span>
         </div>
+        <div class="desktop-icon" data-window="galleryWindow">
+            <img src="assets/icons/gallery.png" alt="Folder">
+            <span>Image gallery</span>
+        </div>
     </main>
 
     <dialog class="is-sm window" id="helpWindow">
         <div class="dialog-header">
             <h2>Help</h2>
-            <button class="close-btn" aria-label="Close window">×</button>
+            <button class="close-btn" aria-label="Close window"><b>×</b></button>
         </div>
         <div class="dialog-body">
             <div class="slot" data-content="windows/help.html"></div>
@@ -49,7 +53,7 @@
     <dialog class="is-sm window" id="aboutWindow">
         <div class="dialog-header">
             <h2>About</h2>
-            <button class="close-btn" aria-label="Close window">×</button>
+            <button class="close-btn" aria-label="Close window"><b>×</b></button>
         </div>
         <div class="dialog-body">
             <div class="slot" data-content="windows/about.html"></div>
@@ -59,7 +63,7 @@
     <dialog class="is-sm window" id="researchWindow">
         <div class="dialog-header">
             <h2>Research interests</h2>
-            <button class="close-btn" aria-label="Close window">×</button>
+            <button class="close-btn" aria-label="Close window"><b>×</b></button>
         </div>
         <div class="dialog-body">
             <div class="slot" data-content="windows/research.html"></div>
@@ -69,7 +73,7 @@
     <dialog class="is-sm window" id="worksWindow">
         <div class="dialog-header">
             <h2>Published works</h2>
-            <button class="close-btn" aria-label="Close window">×</button>
+            <button class="close-btn" aria-label="Close window"><b>×</b></button>
         </div>
         <div class="dialog-body">
             <div class="slot" data-content="windows/publications.html"></div>
@@ -79,10 +83,33 @@
     <dialog class="is-sm window" id="projectsWindow">
         <div class="dialog-header">
             <h2>Selected personal projects</h2>
-            <button class="close-btn" aria-label="Close window">×</button>
+            <button class="close-btn" aria-label="Close window"><b>×</b></button>
         </div>
         <div class="dialog-body">
             <div class="slot" data-content="windows/projects.html"></div>
+        </div>
+    </dialog>
+
+    <dialog class="is-sm window" id="galleryWindow">
+        <div class="dialog-header">
+            <h2>Gallery</h2>
+            <button class="close-btn" aria-label="Close window"><b>×</b></button>
+        </div>
+        <div class="dialog-body gallery-body">
+            <div class="gallery-container">
+                <div class="gallery-image-container">
+                    <img id="galleryImage" src="" alt="Gallery photograph">
+                </div>
+                <div class="gallery-caption">
+                    <h3 id="galleryTitle"></h3>
+                    <p id="galleryDescription"></p>
+                </div>
+                <div class="gallery-controls">
+                    <button id="galleryPrevious">Previous</button>
+                    <span id="galleryCounter">1 / 1</span>
+                    <button id="galleryNext">Next</button>
+                </div>
+            </div>
         </div>
     </dialog>
 

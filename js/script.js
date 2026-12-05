@@ -24,6 +24,7 @@ function openWindow(windowId) {
 
     if (!win.open) {
         win.show();
+        win.querySelector(".close-btn")?.blur();
     }
 
     win.style.zIndex = ++topZ;
@@ -285,9 +286,6 @@ async function loadContent() {
 
 }
 
-openWindow("helpWindow");
-loadContent();
-
 function updateClock() {
     const now = new Date();
 
@@ -301,3 +299,52 @@ function updateClock() {
 updateClock();
 
 setInterval(updateClock, 1000);
+
+const galleryImages = [
+    {
+        src: "assets/imgs/photo02.png",
+        title: "CyberDuck Line Follower robot",
+        description: "CyberDuck line follower robot developed during September 2023. It won second place at the line follower competition at OSHWDem (Open Source Hardware Demonstration) the following month."
+    },
+    {
+        src: "assets/imgs/photo03.png",
+        title: "Bumping car robot",
+        description: "Bumping car robot designed in early 2025. It is based on ESP32 and it can be controlled through most modern game controllers thanks to Bluepad32"
+    },
+    {
+        src: "assets/imgs/photo99.png",
+        title: "Some of my rubber ducks...",
+        description: "...as of June 2025"
+    },
+];
+
+let currentImage = 0;
+
+const galleryImage = document.getElementById("galleryImage");
+const galleryTitle = document.getElementById("galleryTitle");
+const galleryDescription = document.getElementById("galleryDescription");
+const galleryCounter = document.getElementById("galleryCounter");
+
+function showGalleryImage(index) {
+    currentImage = (index + galleryImages.length) % galleryImages.length;
+
+    const image = galleryImages[currentImage];
+
+    galleryImage.src = image.src;
+    galleryTitle.textContent = image.title;
+    galleryDescription.textContent = image.description;
+
+    galleryCounter.textContent = `${currentImage+1} / ${galleryImages.length}`;
+}
+
+document.getElementById("galleryPrevious").addEventListener("click", () => {
+    showGalleryImage(currentImage - 1);
+});
+
+document.getElementById("galleryNext").addEventListener("click", () => {
+    showGalleryImage(currentImage + 1);
+});
+
+showGalleryImage(0);
+openWindow("helpWindow");
+loadContent();

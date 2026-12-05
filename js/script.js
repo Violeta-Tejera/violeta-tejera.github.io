@@ -8,6 +8,9 @@ const startItems = document.querySelectorAll(".start-item");
 
 let topZ = 10;
 
+const MIN_WIDTH = 250;
+const MIN_HEIGHT = 180;
+
 function openWindow(windowId) {
     const win = document.getElementById(windowId);
 
@@ -18,7 +21,36 @@ function openWindow(windowId) {
     }
 
     win.style.zIndex = ++topZ;
+    constrainWindow(win);
 }
+
+function constrainWindow(win) {
+    const rect = win.getBoundingClientRect();
+    
+    const width = Math.min(rect.width, window.innerWidth);
+    const height = Math.min(rect.height, window.innerHeight);
+
+    const left = Math.max(0, Math.min(rect.left, window.innerWidth-width));
+    const top = Math.max(0, Math.min(rect.top, window.innerHeight - height));
+
+    win.style.width = width + "px";
+    win.style.height = height + "px";
+    win.style.left = left + "px";
+    win.style.top = top + "px";
+}
+
+const resizeDirections = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
+
+windows.forEach(win => {
+    resizeDirections.forEach(direction => {
+        const handle = document.createElement("div");
+
+        handle.className = `resize-handle resize-${direction}`;
+        handle.dataset.direction = direction;
+
+        win.appendChild(handle);
+    });
+});
 
 icons.forEach(icon => {
     icon.addEventListener("dblclick", () => {
@@ -58,8 +90,20 @@ windows.forEach(win => {
     const closeBtn = win.querySelector(".close-btn");
 
     let dragging = false;
+    let resizing = false;
+
     let offsetX = 0;
     let offsetY = 0;
+
+    let startX = 0;
+    let startY = 0;
+
+    let startLeft = 0;
+    let startTop = 0;
+    let startWidth = 0;
+    let startHeight = 0;
+
+    let direction = "";
 
     closeBtn.addEventListener("click", () => {
         win.close();
@@ -72,16 +116,16 @@ windows.forEach(win => {
     titleBar.addEventListener("pointerdown", event => {
         if (event.target.closest("button")) return;
 
+        if (event.target.closest(".resize-handle")) return;
+
+        if (event.button !== 0) return;
+
         dragging = true;
 
         const rect = win.getBoundingClientRect();
 
         offsetX = event.clientX - rect.left;
         offsetY = event.clientY - rect.top;
-
-        win.style.position = "fixed";
-        win.style.margin = "0";
-        win.style.transform = "none";
 
         win.style.left = rect.left + "px";
         win.style.top = rect.top + "px";
@@ -94,11 +138,16 @@ windows.forEach(win => {
     titleBar.addEventListener("pointermove", event => {
         if (!dragging) return;
 
-        win.style.left =
-            Math.max(0, event.clientX - offsetX) + "px";
+        const rect = win.getBoundingClientRect();
 
-        win.style.top =
-            Math.max(0, event.clientY - offsetY) + "px";
+        const maxLeft = window.innerWidth - rect.width;
+        const maxTop = window.innerHeight - rect.height;
+
+        const left = Math.max(0, Math.min(event.clientX - offsetX, maxLeft));
+        const top = Math.max(0, Math.min(event.clientY - offsetY, maxTop));
+
+        win.style.left = left + "px";
+        win.style.top = top + "px";
     });
 
     titleBar.addEventListener("pointerup", () => {
@@ -109,6 +158,95 @@ windows.forEach(win => {
         dragging = false;
     });
 
+    win.querySelectorAll(".resize-handle").forEach(handle => {
+        handle.addEventListener("pointerdown", event => {
+            if (event.button !== 0) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            resizing = true;
+
+            direction = handle.dataset.direction;
+
+            const rect = win.getBoundingClientRect();
+
+            startX = event.clientX;
+            startY = event.clientY;
+
+            startLeft = rect.left;
+            startTop = rect.top;
+
+            startWidth = rect.width;
+            startHeight = rect.height;
+
+            win.style.zIndex = ++topZ;
+
+            handle.setPointerCapture(event.pointerId);
+        });
+
+        handle.addEventListener("pointermove", event => {
+            if (!resizing) return;
+
+            const dx = event.clientX - startX;
+            const dy = event.clientY - startY;
+
+            let left = startLeft;
+            let top = startTop;
+
+            let width = startWidth;
+            let height = startHeight;
+
+            if (direction.includes("e")) {
+                width = Math.min(
+                    Math.max(MIN_WIDTH, startWidth+dx),
+                    window.innerWidth - startLeft
+                );
+            }
+
+            if (direction.includes("w")) {
+                const right = startLeft + startWidth;
+
+                left = Math.max(0, Math.min(startLeft+dx, right-MIN_WIDTH));
+
+                width = right - left;
+            }
+
+            if (direction.includes("s")) {
+                height = Math.min(
+                    Math.max(MIN_HEIGHT, startHeight + dy),
+                    window.innerHeight - startTop
+                );
+            }
+
+            if (direction.includes("n")) {
+                const bottom = startTop + startHeight;
+
+                top = Math.max(0, Math.min(startTop + dy, bottom - MIN_HEIGHT));
+
+                height = bottom - top;
+            }
+
+            win.style.left = left + "px";
+            win.style.top = top + "px";
+            win.style.width = width + "px";
+            win.style.height = height + "px";
+        });
+
+        handle.addEventListener("pointerup", () => {
+            resizing = false;
+        });
+
+        handle.addEventListener("pointercancel", () => {
+            resizing = false;
+        });
+    });
+});
+
+window.addEventListener("resize", () => {
+    windows.forEach(win => {
+        if (win.open) constrainWindow(win);
+    });
 });
 
 async function loadContent() {

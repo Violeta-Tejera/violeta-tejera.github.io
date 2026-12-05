@@ -1,3 +1,7 @@
+* {
+    cursor: url("../assets/icons/cursor.png") 4 2, auto;
+}
+
 body {
     margin: 0;
     overflow: hidden;

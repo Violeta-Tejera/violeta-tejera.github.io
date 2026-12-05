@@ -11,6 +11,12 @@ let topZ = 10;
 const MIN_WIDTH = 250;
 const MIN_HEIGHT = 180;
 
+const TASKBAR_HEIGHT = 42;
+
+function getDesktopHeight() {
+    return window.innerHeight - TASKBAR_HEIGHT;
+}
+
 function openWindow(windowId) {
     const win = document.getElementById(windowId);
 
@@ -28,10 +34,10 @@ function constrainWindow(win) {
     const rect = win.getBoundingClientRect();
     
     const width = Math.min(rect.width, window.innerWidth);
-    const height = Math.min(rect.height, window.innerHeight);
+    const height = Math.min(rect.height, getDesktopHeight());
 
     const left = Math.max(0, Math.min(rect.left, window.innerWidth-width));
-    const top = Math.max(0, Math.min(rect.top, window.innerHeight - height));
+    const top = Math.max(0, Math.min(rect.top, getDesktopHeight() - height));
 
     win.style.width = width + "px";
     win.style.height = height + "px";
@@ -141,7 +147,7 @@ windows.forEach(win => {
         const rect = win.getBoundingClientRect();
 
         const maxLeft = window.innerWidth - rect.width;
-        const maxTop = window.innerHeight - rect.height;
+        const maxTop = getDesktopHeight() - rect.height;
 
         const left = Math.max(0, Math.min(event.clientX - offsetX, maxLeft));
         const top = Math.max(0, Math.min(event.clientY - offsetY, maxTop));
@@ -215,7 +221,7 @@ windows.forEach(win => {
             if (direction.includes("s")) {
                 height = Math.min(
                     Math.max(MIN_HEIGHT, startHeight + dy),
-                    window.innerHeight - startTop
+                    getDesktopHeight() - startTop
                 );
             }
 

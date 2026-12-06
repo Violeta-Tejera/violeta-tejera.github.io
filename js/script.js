@@ -6,15 +6,16 @@ const startButton = document.getElementById("startButton");
 const startMenu = document.getElementById("startMenu");
 const startItems = document.querySelectorAll(".start-item");
 
+const isMobile = window.matchMedia("(max-width: 768px)");
+
 let topZ = 10;
 
 const MIN_WIDTH = 250;
 const MIN_HEIGHT = 180;
 
-const TASKBAR_HEIGHT = 42;
-
 function getDesktopHeight() {
-    return window.innerHeight - TASKBAR_HEIGHT;
+    const taskbarHeight = isMobile.matches ? 50 : 42;
+    return window.innerHeight - taskbarHeight;
 }
 
 function openWindow(windowId) {
@@ -32,6 +33,8 @@ function openWindow(windowId) {
 }
 
 function constrainWindow(win) {
+    if (isMobile.matches) return;
+
     const rect = win.getBoundingClientRect();
     
     const width = Math.min(rect.width, window.innerWidth);
@@ -60,8 +63,16 @@ windows.forEach(win => {
 });
 
 icons.forEach(icon => {
+    icon.addEventListener("click", () => {
+        if (isMobile.matches) {
+            openWindow(icon.dataset.window);
+        }
+    });
+
     icon.addEventListener("dblclick", () => {
-        openWindow(icon.dataset.window);
+        if (!isMobile.matches) {
+            openWindow(icon.dataset.window);
+        }
     });
 });
 
@@ -121,6 +132,7 @@ windows.forEach(win => {
     });
 
     titleBar.addEventListener("pointerdown", event => {
+        if (isMobile.matches) return;
         if (event.target.closest("button")) return;
 
         if (event.target.closest(".resize-handle")) return;
@@ -167,6 +179,7 @@ windows.forEach(win => {
 
     win.querySelectorAll(".resize-handle").forEach(handle => {
         handle.addEventListener("pointerdown", event => {
+            if (isMobile.matches) return;
             if (event.button !== 0) return;
 
             event.preventDefault();
@@ -257,15 +270,10 @@ window.addEventListener("resize", () => {
 });
 
 async function loadContent() {
-
     const slots = document.querySelectorAll(".slot[data-content]");
-
     for (const slot of slots) {
-
-        const file = slot.dataset.content;
-
+        const file = isMobile.matches && slot.dataset.mobileContent ? slot.dataset.mobileContent : slot.dataset.content;
         try {
-
             const response = await fetch(file);
 
             if (!response.ok) {
@@ -273,18 +281,23 @@ async function loadContent() {
             }
 
             slot.innerHTML = await response.text();
-
         } catch (error) {
-
             slot.textContent = "Error loading content.";
 
             console.error(error);
-
         }
-
     }
-
 }
+
+isMobile.addEventListener("change", () => {
+    loadContent();
+
+    windows.forEach(win => {
+        if (win.open) {
+            constrainWindow(win);
+        }
+    });
+});
 
 function updateClock() {
     const now = new Date();
@@ -295,10 +308,6 @@ function updateClock() {
     document.getElementById("date").textContent =
         now.toLocaleDateString("en-GB");
 }
-
-updateClock();
-
-setInterval(updateClock, 1000);
 
 const galleryImages = [
     {
@@ -345,6 +354,9 @@ document.getElementById("galleryNext").addEventListener("click", () => {
     showGalleryImage(currentImage + 1);
 });
 
+
+updateClock();
+setInterval(updateClock, 1000);
 showGalleryImage(0);
 openWindow("helpWindow");
 loadContent();

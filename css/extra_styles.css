@@ -174,7 +174,6 @@ body {
 .close-btn {
     min-width: 20px;
     height: 20px;
-    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -439,4 +438,170 @@ body {
 
 #galleryCounter {
     font-size: 13px;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .desktop {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        gap: 15px;
+    }
+
+    .desktop-icon {
+        width: 85px;
+    }
+
+    .window {
+        max-width: calc(100vw - 20px);
+        max-height: calc(100dvh - 52px);
+    }
+}
+
+@media (max-width: 768px) {
+    * {
+        cursor: auto !important;
+    }
+
+    body {
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
+    .desktop {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px 10px 60px;
+        height: calc(100dvh - 50px);
+        overflow-y: auto;
+    }
+
+    .desktop-icon {
+        width: 90px;
+        min-height: 90px;
+        height: auto;
+    }
+
+    .window {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100vw !important;
+        height: calc(100dvh - 50px) !important;
+        min-width: 0;
+        min-height: 0;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        border-radius: 0;
+        box-sizing: border-box;
+    }
+
+    .dialog-header {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        touch-action: auto;
+    }
+
+    .dialog-header h2 {
+        font-size: 16px;
+    }
+
+    .dialog-body {
+        height: auto;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .slot {
+        padding: 15px;
+    }
+
+    .resize-handle {
+        display: none;
+    }
+
+    .close-btn {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        font-size: 20px;
+    }
+
+    .taskbar {
+        height: 50px;
+        padding: 4px;
+        padding-bottom: max(4px, env(safe-area-inset-bottom));
+        gap: 8px;
+    }
+
+    .start-button {
+        min-width: 85px;
+        height: 38px;
+        font-size: 14px;
+    }
+
+    .taskbar-clock {
+        min-width: 85px;
+        height: 36px;
+        font-size: 11px;
+    }
+
+    .taskbar-divider {
+        height: 28px;
+    }
+
+    .start-menu {
+        bottom: 50px;
+        left: 0;
+        width: min(280px, 95vw);
+    }
+
+    .start-item {
+        min-height: 48px;
+    }
+    
+    .gallery-body {
+        padding: 10px;
+    }
+
+    .gallery-container {
+        gap: 15px;
+    }
+
+    .gallery-image-container {
+        min-height: 200px;
+    }
+
+    .gallery-image-container img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .gallery-controls {
+        gap: 5px;
+    }
+
+    .gallery-controls button {
+        min-width: 0;
+        padding: 8px;
+        min-height: 40px;
+    }
+
+    #galleryCounter {
+        white-space: nowrap;
+    }
+
+    .social {
+        gap: 14px;
+    }
 }

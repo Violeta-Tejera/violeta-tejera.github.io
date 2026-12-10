@@ -240,6 +240,14 @@ body {
     box-sizing: border-box;
 }
 
+#taskbar-text p {
+  margin: 0px;
+  position: relative;
+  top: 50%;
+  transform: translate(0,-50%);
+  text-align: center;
+}
+
 .start-button {
     height: 32px;
     min-width: 75px;
@@ -278,6 +286,14 @@ body {
     border: 2px inset #dfdfdf;
     font-size: 12px;
     line-height: 1.2;
+}
+
+.taskbar-text {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
 }
 
 .start-menu {

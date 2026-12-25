@@ -354,7 +354,21 @@ document.getElementById("galleryNext").addEventListener("click", () => {
     showGalleryImage(currentImage + 1);
 });
 
+document.addEventListener('click', async (event) => {
+    const tab = event.target.closest('#worksTabs .tab');
+    
+    const tabs = document.querySelectorAll('#worksTabs .tab');
+    const content = document.getElementById('worksContent');
 
+    tabs.forEach(button => {
+        button.classList.toggle('is-active', button === tab);
+    });
+
+    const response = await fetch(tab.dataset.content);
+    content.innerHTML = await response.text();
+})
+
+document.querySelector('#worksTabs .tab')?.click();
 updateClock();
 setInterval(updateClock, 1000);
 showGalleryImage(0);

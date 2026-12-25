@@ -75,8 +75,15 @@
             <h2>Published works</h2>
             <button class="close-btn" aria-label="Close window"><b>×</b></button>
         </div>
+        
+        <div class="tabs" id="worksTabs">
+            <button class="tab" type="button" data-content="windows/publications/conferences.html">Conferences</button>
+            <button class="tab" type="button" data-content="windows/publications/journals.html">Journals</button>
+            <button class="tab" type="button" data-content="windows/publications/science_communication.html">Science communication</button>
+        </div>
+
         <div class="dialog-body">
-            <div class="slot" data-content="windows/publications.html"></div>
+            <div class="slot" id="worksContent"></div>
         </div>
     </dialog>
 

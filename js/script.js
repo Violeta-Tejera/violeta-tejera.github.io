@@ -357,6 +357,8 @@ document.getElementById("galleryNext").addEventListener("click", () => {
 document.addEventListener('click', async (event) => {
     const tab = event.target.closest('#worksTabs .tab');
     
+    if(!tab) return;
+
     const tabs = document.querySelectorAll('#worksTabs .tab');
     const content = document.getElementById('worksContent');
 
@@ -368,7 +370,6 @@ document.addEventListener('click', async (event) => {
     content.innerHTML = await response.text();
 })
 
-document.querySelector('#worksTabs .tab')?.click();
 updateClock();
 setInterval(updateClock, 1000);
 showGalleryImage(0);
